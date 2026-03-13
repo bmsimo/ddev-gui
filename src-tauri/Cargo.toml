@@ -1,0 +1,25 @@
+[package]
+name = "ddev-gui"
+version = "0.1.8"
+description = "A desktop GUI for managing DDEV development environments"
+authors = [Mohamed Bermaki"]
+edition = "2021"
+
+[lib]
+name = "ddev_gui_lib"
+crate-type = ["lib", "cdylib", "staticlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-shell = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-notification = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["process", "io-util", "macros", "sync"] }
+chrono = { version = "0.4", features = ["serde"] }
+reqwest = { version = "0.13.2", default-features = false, features = ["rustls", "json"] }

@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo_root="$(git rev-parse --show-toplevel)"
+
+# Check that documentation is updated alongside feature changes.
+"$repo_root"/scripts/check-docs.sh --staged
+
+# Auto-bump patch version when feature files are staged, unless opted out.
+# Set SKIP_VERSION_BUMP=1 to skip (useful for docs-only or chore commits).
+if [[ "${SKIP_VERSION_BUMP:-0}" != "1" ]]; then
+  feature_files="$(git diff --cached --name-only --diff-filter=ACMR \
+    | grep -E '^(src/|src-tauri/|package\.json$|vite\.config\.ts$|tsconfig\.json$)' || true)"
+  if [[ -n "$feature_files" ]]; then
+    bash "$repo_root/scripts/bump-version.sh" patch
+    git add \
+      "$repo_root/package.json" \
+      "$repo_root/src-tauri/Cargo.toml" \
+      "$repo_root/src-tauri/Cargo.lock" \
+      "$repo_root/src-tauri/tauri.conf.json"
+  fi
+fi

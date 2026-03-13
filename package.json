@@ -1,0 +1,44 @@
+{
+  "name": "ddev-gui",
+  "private": true,
+  "version": "0.1.8",
+  "type": "module",
+  "author": "Mohamed Bermaki",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "docs:check": "bash ./scripts/check-docs.sh --head",
+    "docs:check:staged": "bash ./scripts/check-docs.sh --staged",
+    "hooks:install": "bash ./scripts/install-git-hooks.sh",
+    "docs:update": "bash ./scripts/update-docs-with-codex.sh --staged",
+    "docs:update:head": "bash ./scripts/update-docs-with-codex.sh --head",
+    "version:patch": "bash ./scripts/bump-version.sh patch",
+    "version:minor": "bash ./scripts/bump-version.sh minor",
+    "version:major": "bash ./scripts/bump-version.sh major"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2",
+    "@tauri-apps/plugin-dialog": "^2.6.0",
+    "@tauri-apps/plugin-notification": "^2.3.3",
+    "@tauri-apps/plugin-shell": "^2",
+    "lucide-react": "^0.474.0",
+    "prismjs": "^1.30.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-simple-code-editor": "^0.14.1",
+    "zustand": "^5.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4",
+    "@tauri-apps/cli": "^2",
+    "@types/prismjs": "^1.26.6",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.0",
+    "tailwindcss": "^4",
+    "typescript": "~5.6.0",
+    "vite": "^6.0.0"
+  }
+}
