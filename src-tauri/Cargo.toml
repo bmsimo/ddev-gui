@@ -2,7 +2,7 @@
 name = "ddev-gui"
 version = "0.1.8"
 description = "A desktop GUI for managing DDEV development environments"
-authors = [Mohamed Bermaki"]
+authors = ["Mohamed Bermaki"]
 edition = "2021"
 
 [lib]
