@@ -107,11 +107,12 @@ The app will start the React dev server and the Tauri desktop shell together.
 | `npm run tauri build`                              | Build production desktop bundles                             |
 | `npx tsc --noEmit`                                 | Run TypeScript type checks                                   |
 | `cargo build --manifest-path src-tauri/Cargo.toml` | Build the Rust backend only                                  |
-| `cd src-tauri && cargo clippy --all-targets --all-features -- -D warnings` | Run strict Rust linting                     |
-| `cargo audit --file src-tauri/Cargo.lock`          | Audit Rust dependencies for known vulnerabilities            |
-| `cd src-tauri && cargo vet`                        | Verify Rust dependencies against the workspace vet policy    |
+| `bash ./scripts/check-rust.sh`                     | Run the Rust workspace gate used by the pre-push hook        |
+| `cd src-tauri && cargo clippy --all-targets --all-features -- -D warnings` | Run strict Rust linting |
+| `cargo audit --file src-tauri/Cargo.lock`          | Audit Rust dependencies for known vulnerabilities |
+| `cd src-tauri && cargo vet`                        | Verify Rust dependencies against the workspace vet policy |
 | `gitleaks protect --staged --source . --no-banner` | Scan staged changes for secrets before committing            |
-| `semgrep scan --config auto --error --metrics=off <staged-files>` | Run Semgrep checks against staged files          |
+| `semgrep scan --config p/default --error --metrics=off <staged-files>` | Run Semgrep checks against staged files     |
 | `npm run docs:check`                               | Check whether documentation is aligned with the current diff |
 | `npm run docs:check:staged`                        | Check documentation against staged changes                   |
 | `npm run docs:update`                              | Ask Codex to update impacted docs from the staged diff       |
@@ -149,11 +150,11 @@ Contributions are easier to review when they keep code and repo docs in sync.
 1. Install dependencies and git hooks with `npm install` and `npm run hooks:install`.
 2. Install local commit/push tooling if needed: `cargo install cargo-audit cargo-vet`, install `gitleaks` and `semgrep`, and enable Clippy with `rustup component add clippy`.
 3. Make your changes.
-4. Run `gitleaks protect --staged --source . --no-banner`, `semgrep scan --config auto --error --metrics=off <staged-files>` or your repo-local Semgrep config, `npx tsc --noEmit`, `cd src-tauri && cargo clippy --all-targets --all-features -- -D warnings`, `cargo audit --file src-tauri/Cargo.lock`, `cd src-tauri && cargo vet`, and any relevant Rust or Tauri build checks.
+4. Run `gitleaks protect --staged --source . --no-banner`, `semgrep scan --config p/default --error --metrics=off <staged-files>` or your repo-local Semgrep config, `npx tsc --noEmit`, `bash ./scripts/check-rust.sh`, and any relevant Rust or Tauri build checks.
 5. If your change affects features, architecture, or workflow, update the docs in the same change.
 6. Run `npm run docs:check:staged` before committing.
 
-The repo hooks keep `pre-commit` focused on staged `gitleaks`, staged-file `semgrep`, docs checks, and an automatic patch version bump when feature files are staged. Set `SKIP_VERSION_BUMP=1` for docs-only or chore commits. The `pre-push` hook runs the heavier Rust-wide gates: `cargo clippy`, `cargo audit`, and `cargo vet`.
+The repo hooks keep `pre-commit` focused on staged `gitleaks`, staged-file `semgrep`, docs checks, and an automatic patch version bump when feature files are staged. Set `SKIP_VERSION_BUMP=1` for docs-only or chore commits. The `pre-push` hook delegates Rust-wide validation to `bash ./scripts/check-rust.sh`, which runs `cargo clippy`, `cargo audit`, and `cargo vet`.
 
 ## Roadmap
 
