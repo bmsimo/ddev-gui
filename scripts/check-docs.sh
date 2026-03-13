@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+if [[ "${SKIP_DOCS_CHECK:-0}" == "1" ]]; then
+  echo "docs-check: skipped because SKIP_DOCS_CHECK=1."
+  exit 0
+fi
+
 mode="staged"
 range_spec=""
 

@@ -153,8 +153,9 @@ Contributions are easier to review when they keep code and repo docs in sync.
 4. Run `gitleaks protect --staged --source . --no-banner`, `semgrep scan --config p/default --error --metrics=off <staged-files>` or your repo-local Semgrep config, `npx tsc --noEmit`, `bash ./scripts/check-rust.sh`, and any relevant Rust or Tauri build checks.
 5. If your change affects features, architecture, or workflow, update the docs in the same change.
 6. Run `npm run docs:check:staged` before committing.
+7. If you intentionally need to bypass that gate for one commit, run your commit with `SKIP_DOCS_CHECK=1`.
 
-The repo hooks keep `pre-commit` focused on staged `gitleaks`, staged-file `semgrep`, docs checks, and an automatic patch version bump when feature files are staged. Set `SKIP_VERSION_BUMP=1` for docs-only or chore commits. The `pre-push` hook delegates Rust-wide validation to `bash ./scripts/check-rust.sh`, which runs `cargo clippy`, `cargo audit`, and `cargo vet`.
+The repo hooks keep `pre-commit` focused on staged `gitleaks`, staged-file `semgrep`, docs checks, and an automatic patch version bump when feature files are staged. Set `SKIP_DOCS_CHECK=1` to bypass the docs gate when needed, and `SKIP_VERSION_BUMP=1` for docs-only or chore commits. The `pre-push` hook delegates Rust-wide validation to `bash ./scripts/check-rust.sh`, which runs `cargo clippy`, `cargo audit`, and `cargo vet`.
 
 ## Roadmap
 

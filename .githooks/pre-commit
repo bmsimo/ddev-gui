@@ -68,6 +68,7 @@ if (( ${#staged_files[@]} > 0 )); then
 fi
 
 # Check that documentation is updated alongside feature changes.
+# Set SKIP_DOCS_CHECK=1 to bypass when you intentionally do not want to update docs.
 "$repo_root"/scripts/check-docs.sh --staged
 
 # Auto-bump patch version when feature files are staged, unless opted out.
