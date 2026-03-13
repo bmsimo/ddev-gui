@@ -72,7 +72,7 @@ pub async fn stop_provider_sync(state: State<'_, AppState>) -> std::result::Resu
     };
 
     if let Some(active_child) = active_child {
-        let mut child = {
+        let child = {
             let mut guard = active_child.lock().await;
             guard.take()
         };
@@ -160,7 +160,7 @@ async fn run_provider_sync(
     let _ = stdout_task.await;
     let _ = stderr_task.await;
 
-    let mut child = {
+    let child = {
         let mut guard = shared_child.lock().await;
         guard.take()
     };

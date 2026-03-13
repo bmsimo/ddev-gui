@@ -193,9 +193,9 @@ pub fn open_ssh(name: String) -> Result<String> {
     #[cfg(target_os = "linux")]
     {
         std::process::Command::new("x-terminal-emulator")
-            .args(["-e", &format!("ddev ssh -s web -d /var/www/html")])
+            .args(["-e", "ddev ssh -s web -d /var/www/html"])
             .output()
-            .map_err(|e| crate::error::DdevGuiError::Io(e))?;
+            .map_err(crate::error::DdevGuiError::Io)?;
         Ok(format!("Opened SSH for {}", name))
     }
 }
